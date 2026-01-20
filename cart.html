@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עגלת קניות | ONLINE_GAMING.IL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="cyber-bg">
+    <div class="noise"></div>
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ONLINE_GAMING<span>.CART</span></a>
+            <a href="index.html" class="btn-primary" style="width:auto; padding:0.5rem 1rem">חזרה לחנות</a>
+        </div>
+    </nav>
+    <main class="container" style="padding-top: 8rem;">
+        <h1 class="section-title">העגלה שלך 🛒</h1>
+        <div id="cart-items" class="cart-items-list"></div>
+        <div id="cart-summary" class="card" style="margin-top:2rem; padding:2rem; display:none;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
+                <h2>סה"כ לתשלום:</h2>
+                <h2 id="total-price" class="price">0 ₪</h2>
+            </div>
+            <button class="btn-primary" onclick="location.href='checkout.html'">המשך לתשלום</button>
+        </div>
+        <div id="cart-empty" style="text-align:center; padding:4rem; display:none;">
+            <h2>העגלה שלך ריקה... בינתיים 😉</h2>
+            <button class="btn-primary" onclick="location.href='index.html'"
+                style="max-width:200px; margin-top:2rem;">לחנות</button>
+        </div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { renderCartPage(); });
+        function renderCartPage() {
+            const list = document.getElementById('cart-items');
+            const summary = document.getElementById('cart-summary');
+            const empty = document.getElementById('cart-empty');
+            const totalEl = document.getElementById('total-price');
+            if (!state.cart || state.cart.length === 0) { summary.style.display = 'none'; empty.style.display = 'block'; return; }
+            empty.style.display = 'none'; summary.style.display = 'block';
+            let total = 0;
+            list.innerHTML = state.cart.map((item, idx) => {
+                total += parseFloat(item.price);
+                return `<div class="card" style="display:flex; align-items:center; gap:1.5rem; padding:1.5rem; margin-bottom:1rem;"><img src="${item.image}" style="width:100px; height:80px; object-fit:cover; border-radius:10px;"><div style="flex:1;"><h3>${item.name}</h3><p class="price">${item.price} ₪</p></div><button class="btn-primary" style="width:auto; background:var(--danger);" onclick="removeFromCart(${idx})">מחק</button></div>`;
+            }).join('');
+            totalEl.innerText = total.toFixed(2) + ' ₪';
+        }
+        function removeFromCart(idx) { state.cart.splice(idx, 1); localStorage.setItem('cart', JSON.stringify(state.cart)); renderCartPage(); updateCartIcon(); }
+    </script>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+            </svg>
+            <span>בית</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item active">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18M7.27,18L5.75,14.75L2.1,6H22L19,15.5H8.5L7.27,18M4.42,8L5.19,10H19.74L20.38,8H4.42Z" />
+            </svg>
+            <span>עגלה</span>
+        </a>
+        <a href="contact.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16Z" />
+            </svg>
+            <span>קשר</span>
+        </a>
+        <a href="admin-login.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M12,12H19V10H12V12M12,15H19V13H12V15M12,18H19V16H12V18M10,21L14,12L10,3V21Z" />
+            </svg>
+            <span>ניהול</span>
+        </a>
+    </nav>
+</body>
+
+</html>

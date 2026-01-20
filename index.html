@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONLINE_GAMING.IL | חנות הגיימינג שלך</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Rubik:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="cyber-bg">
+    <div class="noise"></div>
+    <div class="cursor"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">ONLINE_GAMING<span>.IL</span></a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">מוצרים</a>
+                <a href="contact.html">צור קשר</a>
+                <a href="admin-login.html" class="admin-link">ניהול</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-btn">
+                    <span id="cart-count">0</span>
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor"
+                            d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18M7.27,18L5.75,14.75L2.1,6H22L19,15.5H8.5L7.27,18M4.42,8L5.19,10H19.74L20.38,8H4.42Z" />
+                    </svg>
+                </a>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="LEVEL UP YOUR SETUP">LEVEL UP YOUR SETUP</h1>
+            <p>ציוד הגיימינג המוביל בעולם, עכשיו במרחק קליק.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-section">
+            <h2 class="section-title">המוצרים השווים <span>🔥</span></h2>
+            <div id="product-list" class="product-grid">
+                <!-- Products will be injected here -->
+                <div class="loader"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <p>© 2026 ONLINE_GAMING.IL | כל הזכויות שמורות</p>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item active">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+            </svg>
+            <span>בית</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18M7.27,18L5.75,14.75L2.1,6H22L19,15.5H8.5L7.27,18M4.42,8L5.19,10H19.74L20.38,8H4.42Z" />
+            </svg>
+            <span>עגלה</span>
+        </a>
+        <a href="contact.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16Z" />
+            </svg>
+            <span>קשר</span>
+        </a>
+        <a href="admin-login.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M12,12H19V10H12V12M12,15H19V13H12V15M12,18H19V16H12V18M10,21L14,12L10,3V21Z" />
+            </svg>
+            <span>ניהול</span>
+        </a>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תשלום | ONLINE_GAMING.IL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="cyber-bg">
+    <div class="noise"></div>
+    <main class="container" style="padding-top: 5rem; display:flex; justify-content:center;">
+        <div class="card" style="width:100%; max-width:600px; padding:3rem;">
+            <h1 style="margin-bottom:2rem; text-align:center;">פרטי משלוח ותשלום 📦</h1>
+            <form id="checkout-form">
+                <div class="form-group" style="margin-bottom:1.5rem;"><label>שם מלא</label><input type="text"
+                        id="cust-name" required placeholder="ישראל ישראלי"
+                        style="width:100%; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px;">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;"><label>כתובת מלאה</label><input type="text"
+                        id="cust-addr" required placeholder="רחוב, עיר, מיקוד"
+                        style="width:100%; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px;">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;"><label>מספר טלפון</label><input type="tel"
+                        id="cust-phone" required placeholder="050-0000000"
+                        style="width:100%; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px;">
+                </div>
+
+                <div
+                    style="background:rgba(255,255,255,0.05); padding:1.5rem; border-radius:12px; margin:2rem 0; border: 1px solid var(--primary);">
+                    <h3 style="margin-bottom:1.5rem; color: var(--primary);">💳 תשלום מאובטח (Stripe)</h3>
+                    <div id="card-element"
+                        style="padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid var(--glass-border);">
+                        <!-- Stripe Card Element will be inserted here -->
+                    </div>
+                    <div id="card-errors" role="alert"
+                        style="color: var(--danger); font-size: 0.8rem; margin-top: 0.5rem;"></div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.05); padding:1.5rem; border-radius:12px; margin:2rem 0;">
+                    <h3 style="margin-bottom:1rem;">סיכום הזמנה:</h3>
+                    <div id="checkout-list"></div>
+                    <hr style="margin:1rem 0; opacity:0.1;">
+                    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.2rem;">
+                        <span>סה"כ:</span><span id="final-total">0 ₪</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="submit-btn" style="width: 100%;">בצע תשלום והזמנה
+                    🚀</button>
+            </form>
+        </div>
+    </main>
+    <div id="toast" class="toast"></div>
+    <!-- Stripe.js -->
+    <div id="toast" class="toast"></div>
+
+    <!-- PayPal SDK (ILS Currency) -->
+    <script src="https://www.paypal.com/sdk/js?client-id=test&currency=ILS"></script>
+    <script src="app.js"></script>
+
+    <script>
+        // במידה ויש לך Client ID אמיתי מפייפאל, תחליף את ה-test בכתובת ה-SDK למעלה
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const list = document.getElementById('checkout-list');
+            const totalEl = document.getElementById('final-total');
+            const submitBtn = document.getElementById('submit-btn');
+
+            // טעינת העגלה
+            const savedCart = JSON.parse(localStorage.getItem('cart') || '[]');
+            state.cart = savedCart;
+
+            if (state.cart.length === 0) {
+                location.href = 'index.html';
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = state.cart.map(item => {
+                const itemPrice = parseFloat(item.price) || 0;
+                total += itemPrice;
+                return `<div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; color:var(--text-dim);"><span>${item.name}</span><span>${itemPrice.toFixed(2)} ₪</span></div>`;
+            }).join('');
+            totalEl.innerText = total.toFixed(2) + ' ₪';
+
+            // החלפת כפתור ה-Submit הרגיל בכפתור של PayPal
+            document.getElementById('submit-btn').style.display = 'none';
+
+            paypal.Buttons({
+                createOrder: (data, actions) => {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: {
+                                currency_code: 'ILS',
+                                value: total.toFixed(2)
+                            },
+                            description: 'הזמנה מאתר ONLINE_GAMING.IL'
+                        }]
+                    });
+                },
+                onApprove: async (data, actions) => {
+                    const details = await actions.order.capture();
+
+                    const orderData = {
+                        customer: {
+                            name: document.getElementById('cust-name').value || details.payer.name.given_name,
+                            address: document.getElementById('cust-addr').value || 'PayPal Address',
+                            phone: document.getElementById('cust-phone').value || 'No Phone'
+                        },
+                        paymentToken: details.id, // PayPal Order ID
+                        paymentMethod: 'paypal',
+                        items: state.cart,
+                        total: total
+                    };
+
+                    try {
+                        const res = await fetch('/api/order', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(orderData)
+                        });
+                        const result = await res.json();
+
+                        if (res.ok) {
+                            localStorage.removeItem('cart');
+                            alert(`✅ התשלום התקבל בהצלחה!\n\nמספר אישור פייפאל: ${details.id}\nקבלה: ${result.receiptNumber}\n\nההזמנה הושלמה והאוטומציה הופעלה.`);
+                            location.href = 'index.html';
+                        } else {
+                            alert('שגיאה ברישום ההזמנה במערכת');
+                        }
+                    } catch (err) {
+                        alert('שגיאת תקשורת עם השרת בסיום התשלום');
+                    }
+                },
+                onError: (err) => {
+                    console.error('PayPal Error:', err);
+                    alert('חלה שגיאה בתשלום דרך פייפאל. אנא נסה שנית או בדוק את המסגרת בכרטיס.');
+                }
+            }).render('#card-element'); // נציג את הכפתור בתוך המקום שהיה מיועד ל-Stripe
+        });
+    </script>

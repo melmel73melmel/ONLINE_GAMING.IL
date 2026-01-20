@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות מנהל | ONLINE_GAMING.IL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="cyber-bg">
+    <div class="noise"></div>
+    <div style="display:flex; justify-content:center; align-items:center; min-height:100vh;">
+        <div class="card" style="width:100%; max-width:400px; padding:3rem; text-align:center;">
+            <h1 class="logo" style="font-size:2rem; margin-bottom:2rem;">ADMIN<span>_LOGIN</span></h1>
+            <div style="margin-bottom:2rem;">
+                <input type="password" id="admin-pass" placeholder="סיסמה"
+                    style="width:100%; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px; text-align:center;">
+            </div>
+            <button class="btn-primary" onclick="loginAdmin()">התחבר</button>
+            <p style="margin-top:1.5rem;"><a href="index.html" style="color:var(--text-dim); text-decoration:none;">חזרה
+                    לחנות</a></p>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

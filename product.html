@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מוצר | ONLINE_GAMING.IL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="cyber-bg">
+    <div class="noise"></div>
+    <nav class="glass-nav">
+        <div class="nav-container"><a href="index.html" class="logo">ONLINE_GAMING<span>.PRODUCT</span></a>
+            <div class="nav-actions"><a href="cart.html" class="cart-btn"><span id="cart-count">0</span><svg
+                        viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor"
+                            d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18M7.27,18L5.75,14.75L2.1,6H22L19,15.5H8.5L7.27,18M4.42,8L5.19,10H19.74L20.38,8H4.42Z" />
+                    </svg></a></div>
+        </div>
+    </nav>
+    <main class="container" style="padding-top: 10rem;">
+        <div id="product-detail">
+            <div class="loader"></div>
+        </div>
+    </main>
+    <style>
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .main-img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(112, 0, 255, 0.2);
+            border: 1px solid var(--glass-border);
+        }
+
+        .price-big {
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 2rem 0;
+        }
+
+        .desc {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .price-big {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <script src="app.js"></script>
+    <div id="toast" class="toast"></div>
+</body>
+
+</html>

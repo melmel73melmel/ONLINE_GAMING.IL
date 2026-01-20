@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>צור קשר | ONLINE_GAMING.IL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="cyber-bg">
+    <div class="noise"></div>
+    <nav class="glass-nav">
+        <div class="nav-container"><a href="index.html" class="logo">ONLINE_GAMING<span>.CONTACT</span></a><a
+                href="index.html" class="btn-primary" style="width:auto; padding:0.5rem 1rem">חזרה</a></div>
+    </nav>
+    <main class="container" style="padding-top: 8rem; display:flex; justify-content:center;">
+        <div class="card" style="width:100%; max-width:500px; padding:3rem;">
+            <h1 style="margin-bottom:2rem;">דברו איתנו 💬</h1>
+            <form id="contact-form">
+                <div class="form-group" style="margin-bottom:1.5rem;"><label>שם</label><input type="text" id="msg-name"
+                        required placeholder="השם שלך"
+                        style="width:100%; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px;">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;"><label>אימייל / טלפון</label><input type="text"
+                        id="msg-contact" required placeholder="איך נחזור אליך?"
+                        style="width:100%; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px;">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;"><label>הודעה</label><textarea id="msg-text"
+                        required placeholder="מה תרצו להגיד?"
+                        style="width:100%; height:150px; padding:1rem; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border); color:white; border-radius:12px; resize:none;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">שלח הודעה</button>
+            </form>
+        </div>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = { name: document.getElementById('msg-name').value, contact: document.getElementById('msg-contact').value, message: document.getElementById('msg-text').value };
+            try {
+                const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(msg) });
+                if (res.ok) { showToast('ההודעה נשלחה!'); e.target.reset(); }
+            } catch (err) { showToast('שגיאה בשליחה', 'danger'); }
+        });
+    </script>
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+            </svg>
+            <span>בית</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18M7.27,18L5.75,14.75L2.1,6H22L19,15.5H8.5L7.27,18M4.42,8L5.19,10H19.74L20.38,8H4.42Z" />
+            </svg>
+            <span>עגלה</span>
+        </a>
+        <a href="contact.html" class="mobile-nav-item active">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16Z" />
+            </svg>
+            <span>קשר</span>
+        </a>
+        <a href="admin-login.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M12,12H19V10H12V12M12,15H19V13H12V15M12,18H19V16H12V18M10,21L14,12L10,3V21Z" />
+            </svg>
+            <span>ניהול</span>
+        </a>
+    </nav>
+</body>
+
+</html>
